@@ -1,0 +1,11 @@
+tensorflow==2.18.1
+Janome==0.5.0
+mojimoji
+matplotlib
+seaborn
+pandas
+nltk
+scikit-learn
+tqdm
+jupyterlab
+ipywidgets
