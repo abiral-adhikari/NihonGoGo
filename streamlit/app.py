@@ -18,7 +18,10 @@ def models():
     name = "Helsinki-NLP/opus-mt-ja-en"
     reader = easyocr.Reader(["ja", "en"], gpu=torch.cuda.is_available())
     ocr = MangaOcr()
-    translator = MarianMTModel.from_pretrained(name).eval()
+    # Use the published Safetensors conversion of the original Marian weights.
+    translator = MarianMTModel.from_pretrained(
+        name, revision="7e57f9dd9714983703666445b3f74c5639e0744a", use_safetensors=True
+    ).eval()
     return reader, ocr, MarianTokenizer.from_pretrained(name), translator
 
 
